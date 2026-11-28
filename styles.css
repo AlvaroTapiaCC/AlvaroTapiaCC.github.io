@@ -50,8 +50,8 @@ h2 { font-size: 1.25rem; margin: 0; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
 .muted { color: var(--muted); }
 
-section { padding: 3rem 0; border-top: 1px solid var(--border); }
-section.intro { border-top: none; padding: 5rem 0 3rem; }
+section { padding: 3rem 0; }
+section.intro { padding: 5rem 0 3rem; }
 section > h2, .section-head { margin-bottom: 1.5rem; }
 
 /* Top bar */
@@ -166,9 +166,9 @@ section > h2, .section-head { margin-bottom: 1.5rem; }
 .rows dt { color: var(--muted); font-size: 0.9rem; }
 .rows dd { margin: 0; }
 .rows dd strong { display: block; font-weight: 500; }
+.rows dd ul { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+.rows dd li + li { margin-top: 0.2rem; }
 
-/* Footer */
-.footer { padding: 2rem 1.5rem 3rem; font-size: 0.85rem; border-top: 1px solid var(--border); }
 
 /* Small screens: hide section links, stack row labels above values */
 @media (max-width: 600px) {
