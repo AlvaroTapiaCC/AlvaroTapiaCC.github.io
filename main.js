@@ -5,9 +5,9 @@ const ES = {
   "nav.projects": "Proyectos",
   "nav.experience": "Experiencia",
   "nav.stack": "Stack",
-  "nav.contact": "Contacto",
   "intro.lead": "Estudiante de Ingeniería Civil en Ciencias de la Computación, enfocado en desarrollo full-stack y machine learning.",
   "intro.sub": "5.º año en la Universidad de los Andes, Santiago, Chile. Actualmente busco una práctica profesional en ingeniería de software.",
+  "intro.languages": "Español (nativo) · Inglés (avanzado, Cambridge B2 First)",
   "projects.title": "Proyectos",
   "filter.all": "Todos",
   "filter.ml": "IA / ML",
@@ -43,16 +43,10 @@ const ES = {
   "experience.title": "Experiencia",
   "exp.ta.date": "2026, primer semestre",
   "exp.ta.role": "Ayudante de Cátedra, Pensamiento Algorítmico Aplicado",
-  "exp.edu.date": "2022 – presente",
-  "exp.edu.role": "Ingeniería Civil en Ciencias de la Computación",
-  "exp.lang.date": "Idiomas",
-  "exp.lang.role": "Español (nativo) · Inglés (avanzado, Cambridge B2 First)",
   "stack.title": "Stack",
   "stack.languages": "Lenguajes",
   "stack.databases": "Bases de datos",
   "stack.tools": "Herramientas",
-  "contact.title": "Contacto",
-  "contact.text": "La mejor forma de contactarme es por correo.",
 };
 
 const root = document.documentElement;

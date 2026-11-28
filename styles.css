@@ -93,6 +93,7 @@ section > h2, .section-head { margin-bottom: 1.5rem; }
 
 /* Intro */
 .lead { font-size: 1.2rem; margin: 0 0 0.5rem; max-width: 36em; }
+.intro .muted { margin: 0.25rem 0 0; }
 .links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1.5rem 0 0; }
 
 /* Projects: header with filters */
