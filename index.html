@@ -7,6 +7,9 @@
   <title>Álvaro Tapia Cruz · Software engineering student</title>
   <meta name="description" content="Computer Science Engineering student in Santiago, Chile, focused on full-stack development and machine learning.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171c'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%2378c2a4' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,21 +33,22 @@
   </header>
 
   <main id="top" class="wrap">
-    <!-- Intro -->
+    <!-- Intro: large name, status, short description and links -->
     <section class="intro">
-      <h1>Álvaro Tapia Cruz</h1>
+      <p class="status"><span class="status-dot"></span><span data-i18n="intro.status">Open to internships</span></p>
+      <h1>Álvaro<br>Tapia Cruz</h1>
       <p class="lead" data-i18n="intro.lead">Computer Science Engineering student focused on full-stack development and machine learning.</p>
-      <p class="muted" data-i18n="intro.sub">5th year at Universidad de los Andes, Santiago, Chile. Currently looking for a software engineering internship.</p>
+      <p class="muted" data-i18n="intro.sub">5th year at Universidad de los Andes, Santiago, Chile.</p>
       <p class="muted" data-i18n="intro.languages">Spanish (native) · English (advanced, Cambridge B2 First)</p>
-      <p class="links">
-        <a href="https://github.com/AlvaroTapiaCC" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/alvaro-tapia-cruz-07b5a6447/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:alvarotapiacruz@gmail.com">Email</a>
+      <p class="buttons">
+        <a class="button" href="https://github.com/AlvaroTapiaCC" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="button" href="https://www.linkedin.com/in/alvaro-tapia-cruz-07b5a6447/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="button" href="mailto:alvarotapiacruz@gmail.com">Email</a>
       </p>
     </section>
 
-    <!-- Projects: filterable list, each item expands to show details -->
-    <section id="projects">
+    <!-- Projects: featured blocks with a media slot, then a grid of smaller ones -->
+    <section id="projects" class="reveal">
       <div class="section-head">
         <h2 data-i18n="projects.title">Projects</h2>
         <div class="filters" role="group" aria-label="Filter projects">
@@ -55,166 +59,128 @@
         </div>
       </div>
 
-      <ul class="projects">
-        <li class="project" data-tags="web ml">
-          <details>
-            <summary>
-              <span class="project-title">Drena</span>
-              <span class="project-meta" data-i18n="drena.meta">Platanus Hack 26 · team of 5</span>
-              <span class="project-summary" data-i18n="drena.summary">Ranks which storm drains to clean before and during rain.</span>
-              <span class="tech">Next.js · FastAPI · PostGIS / Supabase · MapLibre · Claude</span>
-            </summary>
-            <div class="project-body">
-              <p data-i18n="drena.body">An auditable scoring formula decides which drains to prioritize, and Claude interprets photos and reports to feed it.</p>
-              <p class="project-links">
-                <a href="https://ph26-team34.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="link.demo">Live demo</a>
-                <a href="https://github.com/AlvaroTapiaCC/ph26-team34-deploy" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
-              </p>
+      <!-- Featured projects. To add a screenshot or video, replace the media-placeholder div with <img> or <video>. -->
+      <div class="featured">
+        <article class="project featured-item reveal" data-tags="web ml">
+          <figure class="media">
+            <div class="media-placeholder">
+              <span class="media-big">Platanus Hack 26</span>
+              <span class="media-caption" data-i18n="drena.media">Storm drain prioritization, with a live demo</span>
             </div>
-          </details>
-        </li>
+          </figure>
+          <div class="project-text">
+            <p class="project-meta" data-i18n="drena.meta">Hackathon · team of 5</p>
+            <h3>Drena</h3>
+            <p data-i18n="drena.desc">Helps decide which storm drains to clean before and during rain. An auditable formula sets the priorities and Claude interprets photos and reports.</p>
+            <ul class="tags"><li>Next.js</li><li>FastAPI</li><li>PostGIS</li><li>MapLibre</li></ul>
+            <p class="project-links">
+              <a href="https://ph26-team34.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="link.demo">Live demo</a>
+              <a href="https://github.com/AlvaroTapiaCC/ph26-team34-deploy" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
+            </p>
+          </div>
+        </article>
 
-        <li class="project" data-tags="web">
-          <details>
-            <summary>
-              <span class="project-title">CURSUS</span>
-              <span class="project-meta" data-i18n="cursus.meta">Software Engineering course · team · in development</span>
-              <span class="project-summary" data-i18n="cursus.summary">Academic management platform shared by multiple universities.</span>
-              <span class="tech">React · TypeScript · NestJS · PostgreSQL · AWS · GitHub Actions</span>
-            </summary>
-            <div class="project-body">
-              <ul>
-                <li data-i18n="cursus.b1">Each university's data is isolated with Row-Level Security in PostgreSQL.</li>
-                <li data-i18n="cursus.b2">CI runs lint, tests and build on every pull request; CD deploys to staging and production on AWS.</li>
-                <li data-i18n="cursus.b3">Monorepo with types shared between frontend and backend, and Conventional Commits enforced with commitlint.</li>
-              </ul>
-              <p class="project-links">
-                <a href="https://github.com/Joaquincuevas/SOFT-G2-CURSUS" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
-              </p>
+        <article class="project featured-item reveal" data-tags="web">
+          <figure class="media">
+            <div class="media-placeholder">
+              <span class="media-big">Row-Level Security</span>
+              <span class="media-caption" data-i18n="cursus.media">One platform, isolated data per university</span>
             </div>
-          </details>
-        </li>
+          </figure>
+          <div class="project-text">
+            <p class="project-meta" data-i18n="cursus.meta">Software Engineering course · team · in development</p>
+            <h3>CURSUS</h3>
+            <p data-i18n="cursus.desc">Academic management platform shared by multiple universities, each with its data isolated in PostgreSQL. Deployed on AWS with staging and production environments.</p>
+            <ul class="tags"><li>React</li><li>NestJS</li><li>PostgreSQL</li><li>AWS</li></ul>
+            <p class="project-links">
+              <a href="https://github.com/Joaquincuevas/SOFT-G2-CURSUS" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
+            </p>
+          </div>
+        </article>
 
-        <li class="project" data-tags="web">
-          <details>
-            <summary>
-              <span class="project-title" data-i18n="tasks.title">Canvas + GitHub task manager</span>
-              <span class="project-meta" data-i18n="tasks.meta">Team project</span>
-              <span class="project-summary" data-i18n="tasks.summary">Web app that keeps course deadlines and group repositories in one place.</span>
-              <span class="tech">Django · PostgreSQL · Docker · Render</span>
-            </summary>
-            <div class="project-body">
-              <ul>
-                <li data-i18n="tasks.b1">Syncs assignment deadlines from Canvas.</li>
-                <li data-i18n="tasks.b2">Login with Google OAuth.</li>
-                <li data-i18n="tasks.b3">Integrates with the GitHub API to work with group repositories.</li>
-              </ul>
+        <article class="project featured-item reveal" data-tags="ml">
+          <figure class="media">
+            <div class="media-placeholder">
+              <span class="media-big">98.4%</span>
+              <span class="media-caption" data-i18n="retail.media">Classification accuracy on validation</span>
             </div>
-          </details>
-        </li>
+          </figure>
+          <div class="project-text">
+            <p class="project-meta" data-i18n="retail.meta">Artificial Intelligence course · team of 2</p>
+            <h3>Retail Product Checkout</h3>
+            <p data-i18n="retail.desc">Pipeline that finds the products in a supermarket checkout image and classifies each one, built on DINOv2 and CLIP.</p>
+            <ul class="tags"><li>Python</li><li>PyTorch</li><li>DINOv2</li><li>CLIP</li></ul>
+            <p class="project-links">
+              <a href="https://github.com/AlvaroTapiaCC/retail-product-checkout" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
+            </p>
+          </div>
+        </article>
+      </div>
 
-        <li class="project" data-tags="ml">
-          <details>
-            <summary>
-              <span class="project-title">Retail Product Checkout</span>
-              <span class="project-meta" data-i18n="retail.meta">Artificial Intelligence course · team of 2</span>
-              <span class="project-summary" data-i18n="retail.summary">Detects and classifies supermarket products in checkout images.</span>
-              <span class="tech">Python · PyTorch · DINOv2 · CLIP · scikit-learn</span>
-            </summary>
-            <div class="project-body">
-              <ul>
-                <li data-i18n="retail.b1">Classifier (CLIP + MLP): 98.4% validation accuracy.</li>
-                <li data-i18n="retail.b2">Detector (DINOv2 + DETR-style head): mean counting error of 0.23 products per image.</li>
-                <li data-i18n="retail.b3">End-to-end evaluation shows localization as the main bottleneck, analyzed in the repository.</li>
-              </ul>
-              <p class="project-links">
-                <a href="https://github.com/AlvaroTapiaCC/retail-product-checkout" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
-              </p>
-            </div>
-          </details>
-        </li>
+      <!-- Smaller projects -->
+      <div class="grid">
+        <article class="project card reveal" data-tags="web">
+          <h3 data-i18n="tasks.title">Canvas + GitHub task manager</h3>
+          <p data-i18n="tasks.desc">Web app that syncs course deadlines from Canvas and connects group repositories through the GitHub API.</p>
+          <ul class="tags"><li>Django</li><li>PostgreSQL</li><li>Docker</li></ul>
+        </article>
 
-        <li class="project" data-tags="web">
-          <details>
-            <summary>
-              <span class="project-title">FitChallenge</span>
-              <span class="project-meta" data-i18n="fit.meta">Web Technologies course · individual</span>
-              <span class="project-summary" data-i18n="fit.summary">Users create fitness challenges, log progress and earn badges.</span>
-              <span class="tech">Ruby on Rails 8 · PostgreSQL · Hotwire · Bootstrap</span>
-            </summary>
-            <div class="project-body">
-              <ul>
-                <li data-i18n="fit.b1">Authentication with Devise and role-based authorization with CanCanCan.</li>
-                <li data-i18n="fit.b2">Challenges, participants, progress entries, badges and notifications.</li>
-              </ul>
-              <p class="project-links">
-                <a href="https://github.com/AlvaroTapiaCC/fitchallenge" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
-              </p>
-            </div>
-          </details>
-        </li>
+        <article class="project card reveal" data-tags="web">
+          <h3>FitChallenge</h3>
+          <p data-i18n="fit.desc">Rails app where users create fitness challenges, log their progress and earn badges.</p>
+          <ul class="tags"><li>Rails 8</li><li>PostgreSQL</li><li>Hotwire</li></ul>
+          <p class="project-links">
+            <a href="https://github.com/AlvaroTapiaCC/fitchallenge" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
+          </p>
+        </article>
 
-        <li class="project" data-tags="algorithms">
-          <details>
-            <summary>
-              <span class="project-title">Competitive Programming</span>
-              <span class="project-meta" data-i18n="cp.meta">Competitive Programming course · individual</span>
-              <span class="project-summary" data-i18n="cp.summary">Log of UVa Online Judge problems solved in Python.</span>
-              <span class="tech">Python</span>
-            </summary>
-            <div class="project-body">
-              <p data-i18n="cp.body">Organized by topic: number theory, computational geometry, backtracking, binary search, graphs (BFS/DFS, shortest paths, minimum spanning trees, flows) and dynamic programming.</p>
-              <p class="project-links">
-                <a href="https://github.com/AlvaroTapiaCC/competitive-programming" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
-              </p>
-            </div>
-          </details>
-        </li>
-      </ul>
+        <article class="project card reveal" data-tags="algorithms">
+          <h3>Competitive Programming</h3>
+          <p data-i18n="cp.desc">Log of UVa Online Judge problems solved in Python, from graphs to dynamic programming.</p>
+          <ul class="tags"><li>Python</li><li data-i18n="cp.tag">Algorithms</li></ul>
+          <p class="project-links">
+            <a href="https://github.com/AlvaroTapiaCC/competitive-programming" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
+          </p>
+        </article>
+      </div>
     </section>
 
-    <!-- Experience, education and languages -->
-    <section id="experience">
+    <!-- Experience as a vertical timeline -->
+    <section id="experience" class="reveal">
       <h2 data-i18n="experience.title">Experience</h2>
-      <dl class="rows">
-        <div>
-          <dt data-i18n="exp.ta.date">2026, first semester</dt>
-          <dd>
-            <strong data-i18n="exp.ta.role">Teaching Assistant, Applied Algorithmic Thinking</strong>
-            <span class="muted">Universidad de los Andes</span>
-            <ul>
-              <li data-i18n="exp.ta.b1">Guided students through the course projects, solving technical questions and implementation issues in tutorial sessions.</li>
-              <li data-i18n="exp.ta.b2">Complemented the teaching team's material with my own content for the tutorial sessions.</li>
-            </ul>
-          </dd>
-        </div>
-        <div>
-          <dt>2024</dt>
-          <dd>
-            <strong data-i18n="exp.tutor.role">Private tutor, Calculus I and II</strong>
-            <ul>
-              <li data-i18n="exp.tutor.b1">Taught private Calculus I and II lessons to Universidad de los Andes students during both semesters.</li>
-            </ul>
-          </dd>
-        </div>
-      </dl>
+      <ol class="timeline">
+        <li>
+          <p class="timeline-date" data-i18n="exp.ta.date">2026, first semester</p>
+          <h3 data-i18n="exp.ta.role">Teaching Assistant, Applied Algorithmic Thinking</h3>
+          <p class="muted">Universidad de los Andes</p>
+          <ul>
+            <li data-i18n="exp.ta.b1">Guided students through the course projects, solving technical questions and implementation issues in tutorial sessions.</li>
+            <li data-i18n="exp.ta.b2">Complemented the teaching team's material with my own content for the tutorial sessions.</li>
+          </ul>
+        </li>
+        <li>
+          <p class="timeline-date">2024</p>
+          <h3 data-i18n="exp.tutor.role">Private tutor, Calculus I and II</h3>
+          <ul>
+            <li data-i18n="exp.tutor.b1">Taught private Calculus I and II lessons to Universidad de los Andes students during both semesters.</li>
+          </ul>
+        </li>
+      </ol>
     </section>
 
     <!-- Tech stack, grouped by area -->
-    <section id="stack">
+    <section id="stack" class="reveal">
       <h2 data-i18n="stack.title">Stack</h2>
-      <dl class="rows">
-        <div><dt data-i18n="stack.languages">Languages</dt><dd>Python, JavaScript, Ruby, SQL, C, C++</dd></div>
-        <div><dt>Frontend</dt><dd>React, Vite, Bootstrap, HTML/CSS</dd></div>
-        <div><dt>Backend</dt><dd>Django, Ruby on Rails, Node.js, Express, NestJS</dd></div>
-        <div><dt data-i18n="stack.databases">Databases</dt><dd>PostgreSQL, MongoDB</dd></div>
-        <div><dt>Machine learning</dt><dd>PyTorch, scikit-learn</dd></div>
-        <div><dt data-i18n="stack.tools">Tools</dt><dd>Git, GitHub Actions, Docker, AWS, Linux</dd></div>
-      </dl>
+      <div class="stack">
+        <div><h3 data-i18n="stack.languages">Languages</h3><ul class="tags"><li>Python</li><li>JavaScript</li><li>Ruby</li><li>SQL</li><li>C</li><li>C++</li></ul></div>
+        <div><h3>Frontend</h3><ul class="tags"><li>React</li><li>Vite</li><li>Bootstrap</li><li>HTML/CSS</li></ul></div>
+        <div><h3>Backend</h3><ul class="tags"><li>Django</li><li>Ruby on Rails</li><li>Node.js</li><li>Express</li><li>NestJS</li></ul></div>
+        <div><h3 data-i18n="stack.databases">Databases</h3><ul class="tags"><li>PostgreSQL</li><li>MongoDB</li></ul></div>
+        <div><h3>Machine learning</h3><ul class="tags"><li>PyTorch</li><li>scikit-learn</li></ul></div>
+        <div><h3 data-i18n="stack.tools">Tools</h3><ul class="tags"><li>Git</li><li>GitHub Actions</li><li>Docker</li><li>AWS</li><li>Linux</li></ul></div>
+      </div>
     </section>
-
   </main>
-
 
   <script src="main.js"></script>
 </body>

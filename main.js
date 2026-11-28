@@ -1,45 +1,34 @@
-// Page behavior: project filters, light/dark theme and English/Spanish language toggle.
+// Page behavior: project filters, light/dark theme, English/Spanish toggle and scroll reveal.
 
 // Spanish texts, keyed like the data-i18n attributes in index.html (English lives in the HTML)
 const ES = {
   "nav.projects": "Proyectos",
   "nav.experience": "Experiencia",
   "nav.stack": "Stack",
-  "intro.lead": "Estudiante de Ingeniería Civil en Ciencias de la Computación, enfocado en desarrollo full-stack y machine learning.",
-  "intro.sub": "5.º año en la Universidad de los Andes, Santiago, Chile. Actualmente busco una práctica profesional en ingeniería de software.",
   "intro.languages": "Español (nativo) · Inglés (avanzado, Cambridge B2 First)",
+  "intro.status": "Disponible para práctica",
+  "intro.lead": "Estudiante de Ingeniería Civil en Ciencias de la Computación, enfocado en desarrollo full-stack y machine learning.",
+  "intro.sub": "5.º año en la Universidad de los Andes, Santiago, Chile.",
   "projects.title": "Proyectos",
   "filter.all": "Todos",
   "filter.ml": "IA / ML",
   "filter.algorithms": "Algoritmos",
   "link.demo": "Demo",
   "link.code": "Código",
-  "drena.meta": "Platanus Hack 26 · equipo de 5",
-  "drena.summary": "Prioriza qué sumideros limpiar antes y durante la lluvia.",
-  "drena.body": "Una fórmula de puntaje auditable decide qué sumideros priorizar, y Claude interpreta fotos y reportes para alimentarla.",
+  "drena.media": "Priorización de sumideros, con demo en línea",
+  "drena.meta": "Hackathon · equipo de 5",
+  "drena.desc": "Ayuda a decidir qué sumideros limpiar antes y durante la lluvia. Una fórmula auditable define las prioridades y Claude interpreta fotos y reportes.",
+  "cursus.media": "Una plataforma, datos aislados por universidad",
   "cursus.meta": "Ramo de Ingeniería de Software · equipo · en desarrollo",
-  "cursus.summary": "Plataforma de gestión académica compartida por varias universidades.",
-  "cursus.b1": "Los datos de cada universidad quedan aislados con Row-Level Security en PostgreSQL.",
-  "cursus.b2": "CI corre lint, tests y build en cada pull request; CD despliega a staging y producción en AWS.",
-  "cursus.b3": "Monorepo con tipos compartidos entre frontend y backend, y Conventional Commits validados con commitlint.",
-  "tasks.title": "Gestor de tareas Canvas + GitHub",
-  "tasks.meta": "Proyecto en equipo",
-  "tasks.summary": "App web que reúne las fechas de entrega de los ramos y los repositorios grupales.",
-  "tasks.b1": "Sincroniza las fechas de entrega desde Canvas.",
-  "tasks.b2": "Inicio de sesión con Google OAuth.",
-  "tasks.b3": "Se integra con la API de GitHub para trabajar con los repositorios grupales.",
+  "cursus.desc": "Plataforma de gestión académica compartida por varias universidades, con los datos de cada una aislados en PostgreSQL. Desplegada en AWS con ambientes de staging y producción.",
+  "retail.media": "Accuracy de clasificación en validación",
   "retail.meta": "Ramo de Inteligencia Artificial · equipo de 2",
-  "retail.summary": "Detecta y clasifica productos de supermercado en imágenes de caja.",
-  "retail.b1": "Clasificador (CLIP + MLP): 98,4% de accuracy en validación.",
-  "retail.b2": "Detector (DINOv2 + cabeza estilo DETR): error medio de conteo de 0,23 productos por imagen.",
-  "retail.b3": "La evaluación completa muestra que la localización es el principal cuello de botella, analizado en el repositorio.",
-  "fit.meta": "Ramo de Tecnologías Web · individual",
-  "fit.summary": "Los usuarios crean desafíos fitness, registran su progreso y ganan insignias.",
-  "fit.b1": "Autenticación con Devise y autorización por roles con CanCanCan.",
-  "fit.b2": "Desafíos, participantes, registros de progreso, insignias y notificaciones.",
-  "cp.meta": "Ramo de Programación Competitiva · individual",
-  "cp.summary": "Registro de problemas de UVa Online Judge resueltos en Python.",
-  "cp.body": "Organizado por tema: teoría de números, geometría computacional, backtracking, búsqueda binaria, grafos (BFS/DFS, caminos mínimos, árboles de cobertura mínima, flujos) y programación dinámica.",
+  "retail.desc": "Pipeline que encuentra los productos en una imagen de caja de supermercado y clasifica cada uno, construido sobre DINOv2 y CLIP.",
+  "tasks.title": "Gestor de tareas Canvas + GitHub",
+  "tasks.desc": "App web que sincroniza las fechas de entrega desde Canvas y conecta los repositorios grupales mediante la API de GitHub.",
+  "fit.desc": "App en Rails donde los usuarios crean desafíos fitness, registran su progreso y ganan insignias.",
+  "cp.desc": "Registro de problemas de UVa Online Judge resueltos en Python, desde grafos hasta programación dinámica.",
+  "cp.tag": "Algoritmos",
   "experience.title": "Experiencia",
   "exp.ta.date": "2026, primer semestre",
   "exp.ta.role": "Ayudante de Cátedra, Pensamiento Algorítmico Aplicado",
@@ -85,6 +74,17 @@ function filterProjects(filter) {
 document.getElementById("lang-toggle").addEventListener("click", () => setLanguage(root.lang === "es" ? "en" : "es"));
 document.getElementById("theme-toggle").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
 document.querySelectorAll(".filter").forEach((btn) => btn.addEventListener("click", () => filterProjects(btn.dataset.filter)));
+
+// Fade sections and projects in the first time they scroll into view
+root.classList.add("js");
+const revealer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("is-visible");
+    revealer.unobserve(entry.target);
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
 
 setTheme(localStorage.getItem("theme") || "dark");
 setLanguage(localStorage.getItem("lang") || "en");
