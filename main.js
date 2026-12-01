@@ -6,7 +6,7 @@ const ES = {
   "nav.experience": "Experiencia",
   "nav.stack": "Stack",
   "hero.kicker": "Estudiante de ingeniería de software en Santiago, Chile",
-  "hero.lead": "Estudiante de 4.º año de Ingeniería Civil en Ciencias de la Computación en la Universidad de los Andes, enfocado en desarrollo full-stack y machine learning.",
+  "hero.lead": "Estudiante de Ingeniería Civil en Ciencias de la Computación en la Universidad de los Andes, enfocado en desarrollo full-stack y machine learning.",
   "hero.langs": "Español (nativo) e inglés (avanzado, Cambridge B2 First)",
   "hero.cta": "Contáctame",
   "hero.status": "Buscando práctica profesional en ingeniería de software",
