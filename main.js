@@ -16,12 +16,16 @@ const ES = {
   "projects.github": "Síguelos en GitHub",
   "link.demo": "Demo",
   "link.code": "Código",
+  "media.soon": "Demo en proceso",
   "drena.meta": "Hackathon Platanus Hack 26, equipo de 5",
   "drena.desc": "Ayuda a decidir qué sumideros limpiar antes y durante la lluvia. Una fórmula auditable define las prioridades y Claude interpreta fotos y reportes.",
   "cursus.meta": "Ramo de Ingeniería de Software, proyecto en equipo en desarrollo",
   "cursus.desc": "Plataforma de gestión académica compartida por varias universidades, con los datos de cada una aislados en PostgreSQL. Desplegada en AWS con ambientes de staging y producción.",
-  "retail.meta": "Ramo de Inteligencia Artificial, equipo de 2",
-  "retail.desc": "Pipeline que encuentra los productos en una imagen de caja de supermercado y clasifica cada uno, construido sobre DINOv2 y CLIP.",
+  "fork.meta": "Ramo de Aplicaciones Móviles, proyecto en equipo",
+  "fork.desc": "Red social para amantes de la comida: descubre restaurantes, registra visitas con fotos de los platos, escribe reseñas y sigue a tus amigos. App web instalable con notificaciones push.",
+  "echo.meta": "Ramo de Desarrollo de Videojuegos, equipo de 3",
+  "echo.desc": "Juego 2D top-down hecho en Godot con C#: explora mazmorras, recolecta cristales, abre puertas y evita enemigos, con arte y efectos de sonido propios.",
+  "retail.desc": "Pipeline que encuentra los productos en una imagen de caja de supermercado y clasifica cada uno, construido sobre DINOv2 y CLIP. Ramo de Inteligencia Artificial, equipo de 2.",
   "tasks.title": "Gestor de tareas Canvas + GitHub",
   "tasks.desc": "App web que sincroniza las fechas de entrega desde Canvas y conecta los repositorios grupales mediante la API de GitHub.",
   "fit.desc": "App en Rails donde los usuarios crean desafíos fitness, registran su progreso y ganan insignias.",
@@ -176,8 +180,8 @@ function followFeaturedIndex() {
       start: "top center",
       end: "bottom center",
       onToggle: (self) => {
-        if (!self.isActive || num.textContent === `${i + 1}.`) return;
-        num.textContent = `${i + 1}.`;
+        if (!self.isActive || num.textContent === `${i + 1}`) return;
+        num.textContent = `${i + 1}`;
         gsap.fromTo(num, { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "expo.out" });
       },
     });

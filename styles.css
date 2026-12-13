@@ -45,6 +45,7 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
+::selection { background: var(--accent); color: #11110f; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0.02em; line-height: 1.05; }
@@ -221,41 +222,47 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0
 .pills li:hover { background: var(--text); color: var(--bg); }
 .pills .pill-year { background: var(--text); border-color: var(--text); color: var(--bg); }
 
-/* Featured projects: sticky index on the left, large cards on the right */
+/* Featured projects: the index stays vertically centered in the visible area while the cards scroll past */
 .featured { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; }
 
 .featured-index {
   position: sticky;
-  top: 6rem;
+  top: 4.25rem;
+  height: calc(100svh - 4.25rem);
   align-self: start;
+  align-items: center;
   display: flex;
-  overflow: hidden;
   font-family: var(--font-display);
   font-size: clamp(8rem, 20vw, 17rem);
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.06em;
-  color: var(--faint);
+  color: var(--accent);
 }
 
+/* Frame around the digits: clips the number while it slides in; the right padding makes room for the tight letter spacing */
+.featured-mask { display: flex; overflow: hidden; padding-right: 0.1em; }
 .featured-num { display: inline-block; }
 .featured-list { display: flex; flex-direction: column; gap: 1.5rem; }
 
 .feature {
-  padding: clamp(1.75rem, 3vw, 2.75rem);
+  padding: clamp(1.5rem, 2.5vw, 2rem);
   background: var(--card);
   border-radius: var(--radius);
   transition: background-color 0.4s var(--ease);
 }
 
 .feature:hover { background: var(--card-hover); }
-.feature-category { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9rem; }
+.feature-category { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9rem; }
+.feature-category::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 .feature h3 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 700; letter-spacing: -0.04em; }
-.feature-desc { margin: 1.25rem 0 1.75rem; max-width: 46ch; font-size: 1.05rem; color: var(--muted); }
-.feature-links { display: flex; gap: 1.5rem; margin: 1.75rem 0 0; }
+.feature-desc { margin: 1rem 0 1.25rem; max-width: 46ch; font-size: 1.05rem; color: var(--muted); }
+.feature-links { display: flex; gap: 1.5rem; margin: 1.25rem 0 0; }
+.feature-links .icon { color: var(--accent); }
 
-/* Media slot for screenshots or videos added later */
-.media { margin: 0 0 1.75rem; overflow: hidden; border-radius: calc(var(--radius) - 8px); aspect-ratio: 16 / 10; }
+/* Media slot at the top of each featured card, for a screenshot or demo video; .media-empty is the reserved space until the real file is added */
+.media { margin: 0 0 1.5rem; overflow: hidden; border-radius: calc(var(--radius) - 8px); aspect-ratio: 16 / 9; }
+.media-empty { display: grid; place-items: center; background: var(--bg); color: var(--muted); font-size: 0.9rem; }
 .media img, .media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
 .feature:hover .media img, .feature:hover .media video { transform: scale(1.03); }
 
@@ -266,7 +273,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0
 
 /* Smaller project cards */
 .subhead { margin: clamp(4rem, 10vh, 6rem) 0 1.5rem; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 
 .card {
   display: flex;
@@ -351,7 +358,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0
 @media (max-width: 960px) {
   .featured { grid-template-columns: 1fr; }
   .featured-index { display: none; }
-  .cards { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* Small screens: menu button and drawer replace the inline nav */

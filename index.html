@@ -20,7 +20,7 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 
 <body>
@@ -106,12 +106,13 @@
         </div>
 
         <div class="featured">
-          <div class="featured-index" aria-hidden="true"><span>0</span><span class="featured-num"
-              id="featured-num">1.</span></div>
+          <div class="featured-index" aria-hidden="true"><div class="featured-mask"><span>0</span><span class="featured-num"
+                id="featured-num">1</span></div></div>
 
           <!-- Featured projects. To add a screenshot or video, put <figure class="media"><img ...></figure> first inside the article. -->
           <div class="featured-list">
             <article class="feature reveal">
+              <figure class="media media-empty"><span data-i18n="media.soon">Demo in progress</span></figure>
               <p class="feature-category" data-i18n="drena.meta">Platanus Hack 26 hackathon, team of 5</p>
               <h3>Drena</h3>
               <p class="feature-desc" data-i18n="drena.desc">Helps decide which storm drains to clean before and during
@@ -138,6 +139,7 @@
             </article>
 
             <article class="feature reveal">
+              <figure class="media media-empty"><span data-i18n="media.soon">Demo in progress</span></figure>
               <p class="feature-category" data-i18n="cursus.meta">Software Engineering course, team project in
                 development</p>
               <h3>CURSUS</h3>
@@ -152,7 +154,7 @@
                 <li class="pill-year">2026</li>
               </ul>
               <p class="feature-links">
-                <a class="link-arrow" href="https://github.com/Joaquincuevas/SOFT-G2-CURSUS" target="_blank"
+                <a class="link-arrow" href="https://github.com/AlvaroTapiaCC/cursus" target="_blank"
                   rel="noopener noreferrer"><span data-i18n="link.code">Code</span><svg class="icon" viewBox="0 0 24 24"
                     aria-hidden="true">
                     <path d="M7 17 17 7M8 7h9v9" />
@@ -161,21 +163,38 @@
             </article>
 
             <article class="feature reveal">
-              <p class="feature-category" data-i18n="retail.meta">Artificial Intelligence course, team of 2</p>
-              <h3>Retail Product Checkout</h3>
-              <p class="feature-desc" data-i18n="retail.desc">Pipeline that finds the products in a supermarket checkout
-                image and classifies each one, built on DINOv2 and CLIP.</p>
+              <figure class="media media-empty"><span data-i18n="media.soon">Demo in progress</span></figure>
+              <p class="feature-category" data-i18n="fork.meta">Mobile Applications course, team project</p>
+              <h3>fork&amp;tell</h3>
+              <p class="feature-desc" data-i18n="fork.desc">Social network for food lovers: discover restaurants, log visits with dish photos, write reviews and follow friends. Installable web app with push notifications.</p>
               <ul class="pills">
-                <li>Python</li>
-                <li>PyTorch</li>
-                <li>DINOv2</li>
-                <li>CLIP</li>
+                <li>React</li>
+                <li>FastAPI</li>
+                <li>PostgreSQL</li>
+                <li>AWS</li>
                 <li class="pill-year">2026</li>
               </ul>
               <p class="feature-links">
-                <a class="link-arrow" href="https://github.com/AlvaroTapiaCC/retail-product-checkout" target="_blank"
-                  rel="noopener noreferrer"><span data-i18n="link.code">Code</span><svg class="icon" viewBox="0 0 24 24"
-                    aria-hidden="true">
+                <a class="link-arrow" href="https://github.com/AlvaroTapiaCC/fork-and-tell" target="_blank"
+                  rel="noopener noreferrer"><span data-i18n="link.code">Code</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg></a>
+              </p>
+            </article>
+
+            <article class="feature reveal">
+              <figure class="media media-empty"><span data-i18n="media.soon">Demo in progress</span></figure>
+              <p class="feature-category" data-i18n="echo.meta">Video Game Development course, team of 3</p>
+              <h3>Echo</h3>
+              <p class="feature-desc" data-i18n="echo.desc">2D top-down game built in Godot with C#: explore dungeons, collect crystals, open doors and avoid enemies, with original art and sound effects.</p>
+              <ul class="pills">
+                <li>Godot</li>
+                <li>C#</li>
+                <li class="pill-year">2026</li>
+              </ul>
+              <p class="feature-links">
+                <a class="link-arrow" href="https://github.com/AlvaroTapiaCC/echo" target="_blank"
+                  rel="noopener noreferrer"><span data-i18n="link.code">Code</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7 17 17 7M8 7h9v9" />
                   </svg></a>
               </p>
@@ -186,24 +205,39 @@
         <!-- Smaller projects -->
         <h3 class="subhead" data-i18n="projects.more">More projects</h3>
         <div class="cards">
-          <article class="card reveal">
-            <h4 data-i18n="tasks.title">Canvas + GitHub task manager</h4>
-            <p data-i18n="tasks.desc">Web app that syncs course deadlines from Canvas and connects group repositories
-              through the GitHub API.</p>
+          <a class="card card-link reveal" href="https://github.com/AlvaroTapiaCC/retail-product-checkout" target="_blank"
+            rel="noopener noreferrer">
+            <h4>Retail Product Checkout <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg></h4>
+            <p data-i18n="retail.desc">Pipeline that finds the products in a supermarket checkout image and classifies each one, built on DINOv2 and CLIP. Artificial Intelligence course, team of 2.</p>
+            <ul class="pills">
+              <li>Python</li>
+              <li>PyTorch</li>
+              <li>DINOv2</li>
+              <li>CLIP</li>
+            </ul>
+          </a>
+
+          <a class="card card-link reveal" href="https://github.com/AlvaroTapiaCC/canvas-hub" target="_blank"
+            rel="noopener noreferrer">
+            <h4>Canvas + GitHub task manager <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg></h4>
+            <p data-i18n="tasks.desc">Web app that syncs course deadlines from Canvas and connects group repositories through the GitHub API.</p>
             <ul class="pills">
               <li>Django</li>
               <li>PostgreSQL</li>
               <li>Docker</li>
             </ul>
-          </article>
+          </a>
 
           <a class="card card-link reveal" href="https://github.com/AlvaroTapiaCC/fitchallenge" target="_blank"
             rel="noopener noreferrer">
             <h4>FitChallenge <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7 17 17 7M8 7h9v9" />
               </svg></h4>
-            <p data-i18n="fit.desc">Rails app where users create fitness challenges, log their progress and earn badges.
-            </p>
+            <p data-i18n="fit.desc">Rails app where users create fitness challenges, log their progress and earn badges.</p>
             <ul class="pills">
               <li>Rails 8</li>
               <li>PostgreSQL</li>
@@ -211,13 +245,12 @@
             </ul>
           </a>
 
-          <a class="card card-link reveal" href="https://github.com/AlvaroTapiaCC/competitive-programming"
-            target="_blank" rel="noopener noreferrer">
+          <a class="card card-link reveal" href="https://github.com/AlvaroTapiaCC/competitive-programming" target="_blank"
+            rel="noopener noreferrer">
             <h4>Competitive Programming <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7 17 17 7M8 7h9v9" />
               </svg></h4>
-            <p data-i18n="cp.desc">Log of UVa Online Judge problems solved in Python, from graphs to dynamic
-              programming.</p>
+            <p data-i18n="cp.desc">Log of UVa Online Judge problems solved in Python, from graphs to dynamic programming.</p>
             <ul class="pills">
               <li>Python</li>
               <li data-i18n="cp.tag">Algorithms</li>
@@ -353,7 +386,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-  <script src="main.js?v=8" defer></script>
+  <script src="main.js?v=11" defer></script>
 </body>
 
 </html>
