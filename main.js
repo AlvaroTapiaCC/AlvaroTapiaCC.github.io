@@ -120,6 +120,7 @@ if (!window.gsap) {
       animateHero();
       animateTitles();
       animateReveals();
+      playVideosInView();
     });
   });
 }
@@ -186,4 +187,12 @@ function followFeaturedIndex() {
       },
     });
   });
+}
+
+// Demo videos play only while they are on screen; with reduced motion they stay on their poster
+function playVideosInView() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => (isIntersecting ? target.play().catch(() => {}) : target.pause()));
+  }, { threshold: 0.5 });
+  document.querySelectorAll(".media video").forEach((video) => observer.observe(video));
 }

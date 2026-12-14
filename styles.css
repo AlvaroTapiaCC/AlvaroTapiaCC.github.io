@@ -261,10 +261,13 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0
 .feature-links .icon { color: var(--accent); }
 
 /* Media slot at the top of each featured card, for a screenshot or demo video; .media-empty is the reserved space until the real file is added */
-.media { margin: 0 0 1.5rem; overflow: hidden; border-radius: calc(var(--radius) - 8px); aspect-ratio: 16 / 9; }
+.media { position: relative; margin: 0 0 1.5rem; overflow: hidden; border-radius: calc(var(--radius) - 8px); aspect-ratio: 16 / 9; }
 .media-empty { display: grid; place-items: center; background: var(--bg); color: var(--muted); font-size: 0.9rem; }
-.media img, .media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
-.feature:hover .media img, .feature:hover .media video { transform: scale(1.03); }
+.media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.feature:hover .media img { transform: scale(1.03); }
+/* Videos: no hover zoom (it made them shake) and slightly translucent so Chrome composites them with the page instead of on its own overlay layer, whose edge showed a green line while playing. A card-colored frame drawn on top, 1px past the edge so the rounded corners leave no gap, hides any hairline left there. */
+.media video { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.999; }
+.media:has(video)::after { content: ""; position: absolute; inset: -1px; border-radius: calc(var(--radius) - 7px); box-shadow: inset 0 0 0 7px var(--card); pointer-events: none; }
 
 .link-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; }
 .link-arrow .icon { transition: transform 0.4s var(--ease); }
